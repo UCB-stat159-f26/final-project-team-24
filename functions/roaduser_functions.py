@@ -1,4 +1,5 @@
 import re
+import pandas as pd
 
 def classify_road_users(involved_objects: str) -> str:
     """
@@ -24,3 +25,42 @@ def classify_road_users(involved_objects: str) -> str:
     if has_bicyclist:
         return "Bicyclist, no pedestrian"
     return "Neither"
+
+
+
+def summarize_severity(collisions: pd.DataFrame) -> pd.DataFrame:
+    """
+    Calculate the share of serious or fatal crashes by road-user group.
+
+    Parameters:
+    - collisions (pd.DataFrame): Classified collisions with "Road User Group" and "Injury Severity" columns.
+
+    Returns:
+    - pd.DataFrame: One row per comparison group, with the serious or
+        fatal count, known-severity count, and percentage. Crashes
+        nvolving both groups are excluded from the comparison.
+        Missing and unspecified severities are excluded from the counts.
+    """
+    groups = ["Pedestrian, no bicyclist", "Bicyclist, no pedestrian", "Neither"]
+    severity = collisions["Injury Severity"].str.strip()
+    known_severity = severity.notna() & ~severity.isin(["", "Unspecified Injury"])
+    included = collisions["Road User Group"].isin(groups) & known_severity
+
+    comparison = collisions.loc[included, ["Road User Group"]].copy()
+    comparison["serious_or_fatal"] = severity.loc[included].isin(
+        ["Serious Injury", "Fatal"]
+    )
+
+    summary = (
+        comparison.groupby("Road User Group")
+            .agg(
+            serious_or_fatal=("serious_or_fatal", "sum"),
+            known_severity=("serious_or_fatal", "size"),
+        )
+        .reindex(groups, fill_value=0)
+    )
+    summary["percent_serious_or_fatal"] = (
+        100 * summary["serious_or_fatal"]
+        / summary["known_severity"].where(summary["known_severity"] > 0)
+    )
+    return summary.reset_index()

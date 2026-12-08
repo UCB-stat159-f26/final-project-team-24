@@ -1,6 +1,7 @@
 import pandas as pd
 import pytest
-from functions.roaduser_functions import classify_road_users, summarize_severity
+import matplotlib.pyplot as plt
+from functions.roaduser_functions import classify_road_users, summarize_severity, plot_severity
 
 def test_collision_involving_a_pedestrian():
     # Test that collisions involving pedestrians are marked correctly
@@ -29,7 +30,7 @@ def test_motorcycle_counts_as_neither():
 
 
 def test_summarize_severity_excludes_unspecified_and_both():
-    # Check severity counts and exclusions for the road-user comparison.
+    # Check severity counts and exclusions for the road-user comparison
     pedestrian = "Pedestrian, no bicyclist"
     collisions = pd.DataFrame({
         "Road User Group": [pedestrian] * 4 + ["Both"],
@@ -51,3 +52,30 @@ def test_summarize_severity_excludes_unspecified_and_both():
     assert row["known_severity"] == 3
     assert row["percent_serious_or_fatal"] == pytest.approx(100 * 2 / 3)
     assert "Both" not in summary.index
+
+
+def test_plot_severity_bar_widths_and_labels():
+    # Check that the chart shows the accurate percentages and counts from the summary
+    summary = pd.DataFrame({
+        "Road User Group": [
+            "Pedestrian, no bicyclist",
+            "Bicyclist, no pedestrian",
+            "Neither",
+        ],
+        "serious_or_fatal": [1, 2, 0],
+        "known_severity": [4, 4, 4],
+        "percent_serious_or_fatal": [25.0, 50.0, 0.0],
+    })
+
+    ax = plot_severity(summary)
+    try:
+        assert [bar.get_width() for bar in ax.patches] == pytest.approx(
+            [25.0, 50.0, 0.0]
+        )
+        assert [label.get_text() for label in ax.texts] == [
+            "25.0% (1/4)",
+            "50.0% (2/4)",
+            "0.0% (0/4)",
+        ]
+    finally:
+        plt.close(ax.figure)

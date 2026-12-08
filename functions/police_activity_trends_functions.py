@@ -1,6 +1,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
+# Normalize the data to see trends. Divide data by its mean to get % of avg graph
 def percent_by_hour(data):
     """
     Find what percent of rows happen in each hour of the day.

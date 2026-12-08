@@ -38,3 +38,22 @@ def percent_of_average_month(data):
     """
     per_month = data.groupby(data["DateTime"].dt.to_period("M")).size()
     return per_month / per_month.mean() * 100
+
+def plot_activity_ts(stops, crimes, calls, title, xlabel, ylabel):
+    """
+    Plot stops, crimes and calls as 3 lines on one chart. Used for questions on activity timing.
+
+    Parameters:
+        stops, crimes, calls: Data to plot
+        title, xlabel, ylabel: text for the chart title and axis labels
+
+    Returns:
+        None, plots chart
+    """
+    stops.plot(label="Stops")
+    crimes.plot(label="Crimes")
+    calls.plot(label="Calls")
+    plt.title(title)
+    plt.xlabel(xlabel)
+    plt.ylabel(ylabel)
+    plt.legend()

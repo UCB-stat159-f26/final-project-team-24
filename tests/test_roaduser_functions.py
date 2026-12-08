@@ -1,4 +1,6 @@
-from analysis.roaduser_functions import classify_road_users
+import pandas as pd
+import pytest
+from functions.roaduser_functions import classify_road_users, summarize_severity
 
 def test_collision_involving_a_pedestrian():
     # Test that collisions involving pedestrians are marked correctly
@@ -24,3 +26,28 @@ def test_motorcycle_counts_as_neither():
     # Test that collisions involving motorcycles are marked as neither
     group = classify_road_users("1 Motorcycle")
     assert group == "Neither"
+
+
+def test_summarize_severity_excludes_unspecified_and_both():
+    # Check severity counts and exclusions for the road-user comparison.
+    pedestrian = "Pedestrian, no bicyclist"
+    collisions = pd.DataFrame({
+        "Road User Group": [pedestrian] * 4 + ["Both"],
+        "Injury Severity": [
+            "Serious Injury",
+            "Fatal",
+            "Minor Injury",
+            "Unspecified Injury",
+            "Fatal",
+        ],
+    })
+
+    summary = summarize_severity(collisions).set_index("Road User Group")
+    row = summary.loc[pedestrian]
+
+    # Serious Injury and Fatal count in the numerator. Minor Injury also
+    # counts in the denominator, while Unspecified Injury is excluded.
+    assert row["serious_or_fatal"] == 2
+    assert row["known_severity"] == 3
+    assert row["percent_serious_or_fatal"] == pytest.approx(100 * 2 / 3)
+    assert "Both" not in summary.index

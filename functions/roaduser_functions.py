@@ -1,5 +1,6 @@
 import re
 import pandas as pd
+import matplotlib.pyplot as plt
 
 def classify_road_users(involved_objects: str) -> str:
     """
@@ -33,12 +34,13 @@ def summarize_severity(collisions: pd.DataFrame) -> pd.DataFrame:
     Calculate the share of serious or fatal crashes by road-user group.
 
     Parameters:
-    - collisions (pd.DataFrame): Classified collisions with "Road User Group" and "Injury Severity" columns.
+        - collisions (pd.DataFrame): Classified collisions with "Road User Group" 
+        and "Injury Severity" columns.
 
     Returns:
-    - pd.DataFrame: One row per comparison group, with the serious or
+        - pd.DataFrame: One row per comparison group, with the serious or
         fatal count, known-severity count, and percentage. Crashes
-        nvolving both groups are excluded from the comparison.
+        involving both groups are excluded from the comparison.
         Missing and unspecified severities are excluded from the counts.
     """
     groups = ["Pedestrian, no bicyclist", "Bicyclist, no pedestrian", "Neither"]
@@ -64,3 +66,38 @@ def summarize_severity(collisions: pd.DataFrame) -> pd.DataFrame:
         / summary["known_severity"].where(summary["known_severity"] > 0)
     )
     return summary.reset_index()
+
+
+
+def plot_severity(summary: pd.DataFrame) -> plt.Axes:
+    """
+    Plot "serious or fatal" percentages from summarize_severity().
+
+    Parameters:
+        - summary (pd.DataFrame): One row per road user group, with the
+        "serious or fatal" count, known severity count, and percentage.
+
+    Returns:
+        - matplotlib.axes.Axes: The labeled horizontal bar chart.
+    """
+    plot_data = summary.dropna(subset=["percent_serious_or_fatal"])
+    _, ax = plt.subplots(figsize=(8, 3.5), layout="constrained")
+    bars = ax.barh(
+        plot_data["Road User Group"],
+        plot_data["percent_serious_or_fatal"],
+        color="teal",
+    )
+    labels = [
+        f"{pct:.1f}% ({count}/{total})"
+        for pct, count, total in zip(
+            plot_data["percent_serious_or_fatal"],
+            plot_data["serious_or_fatal"],
+            plot_data["known_severity"],
+        )
+    ]
+    ax.bar_label(bars, labels=labels, padding=4)
+    ax.margins(x=0.35)
+    ax.invert_yaxis()
+    ax.set_xlabel("Reported collisions classified as serious or fatal (%)")
+    ax.set_title("Collision severity by Road User Group, Berkeley 2024")
+    return ax

@@ -1,0 +1,12 @@
+,Count,Count,Within-group %,Within-group %
+Road User Group,"Pedestrian, no bicyclist","Bicyclist, no pedestrian","Pedestrian, no bicyclist","Bicyclist, no pedestrian"
+PCF Category,,,,
+Pedestrians,14,0,70.0,0.0
+"Turning, Starting, Signaling",1,3,5.0,18.8
+Right of Way,0,4,0.0,25.0
+"Signs, Signals, Markings",0,3,0.0,18.8
+"Driving, Overtaking, Passing",1,2,5.0,12.5
+Other,1,2,5.0,12.5
+"Alcohol, DUI, Drug Offenses",2,0,10.0,0.0
+Speed Laws,1,1,5.0,6.2
+Bicycle Provisions,0,1,0.0,6.2

@@ -1,0 +1,11 @@
+name: proj3-environment
+
+channels:
+  - conda-forge
+  
+dependencies:
+  - python=3.14
+  - pandas
+  - matplotlib
+  - jupyterlab
+  - pytest

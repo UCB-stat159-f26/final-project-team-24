@@ -1,0 +1,19 @@
+Variable Name,Item Name,Description,Values,Data Type
+Incident Number,Incident number,Identifier for the recorded use-of-force incident. Multiple rows can share the same incident number.,"1,972 distinct identifiers across 9,949 rows",Integer
+Subject_Incident Number,Subject incident number,Recorded identifier associated with a subject in an incident.,"1,919 distinct nonblank identifiers; 49 blanks",Float
+Sex,Subject sex,Recorded sex of the subject.,Male; Female; Unknown; Non-Binary; 50 blanks,String
+Race,Subject race,Recorded racial category of the subject.,Black; White; Hispanic; Other; Asian; Bi-Racial; Unknown; Indian; Native American; 50 blanks,String
+Subject Role,Subject role,Recorded role of the subject in the incident.,Arrested; Involved Party; Witness; Suspect; Other Party; Reporting Party; Refused to Identify Self; 108 blanks,String
+Subject Age,Subject age,Recorded age of the subject in years.,2-118; 306 blanks,Float
+Block Address,Block address,Recorded block-level address associated with the incident.,"Text; e.g., 2100 Block of Martin Luther King Jr; 230 blanks",String
+City,City,Recorded city associated with the incident.,"21 observed cities; e.g., Berkeley, Oakland, Dublin; 211 blanks",String
+Use of Force Number,Use-of-force number,Identifier associated with a recorded use-of-force entry. May appear on multiple rows.,"7,588 distinct identifiers",Integer
+Officer_Incident Number,Officer incident number,Recorded identifier associated with an officer in an incident.,"5,226 distinct identifiers",Integer
+Officer Role,Officer role,Recorded role of the officer in the incident.,Cover Officer; Primary Officer; Supervisor; Booking Officer; FTO; Trainee; Watch Commander; Witness Officer; 13 blanks,String
+Use of Force Level,Use-of-force level,Recorded classification of the force used by an officer.,Level 1; Level 2; Level 3; Level 4; Not Appl; level labels contain trailing spaces,String
+Use of Force Type,Use-of-force type,"Specific type of force recorded, generally including its level.","41 distinct labels; e.g., Level 1 Grab, Level 1 Control Hold PCT, Level 1 Body Weight, Level 2 Handgun Pointed; includes Not Applicable and a spelling variation",String
+OccurredDate,Occurrence date,Recorded date when the incident occurred.,YYYY-MM-DD; 2021-01-02 to 2026-12-01,Date
+Subject Arrested,Subject arrested,Indicates whether the subject was recorded as arrested.,Yes; No,String
+Use of Force Reason,Use-of-force reason,Recorded reason for the use of force; does not independently establish justification.,"18 categories; e.g., Effect an Arrest, 5150 Detention, Resisting Arrest, Combative, Fleeing; 1 blank",String
+Subject Altered State,Subject altered state,Recorded classification of the subject's condition.,Unknown; Mentally unstable; None detected; Unknown Drugs; Alcohol; Alcohol and unknown drugs; Not Applicable; spelling variants Alchohol and Alchohol and unknown drugs; 9 blanks,String
+NonBerkeley Address,Non-Berkeley address,Indicates whether the record is marked as having a non-Berkeley address.,True; False,Boolean

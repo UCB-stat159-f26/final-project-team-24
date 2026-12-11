@@ -1,0 +1,13 @@
+Variable Name,Item Name,Description,Values,Data Type
+Incident_Number,Incident number,Identifier for the call-for-service incident in this download.,"351,184 distinct identifiers across 351,184 rows; e.g., 2026-00099999",String
+CreateDatetime,Record creation date and time,Recorded timestamp when the call-for-service record was created.,YYYY/MM/DD HH:MM:SS+00; observed dates 2021-01-01 to 2026-09-25; 62 blanks,Datetime
+Call_Type,Call type,Recorded code and/or label describing the type of call or incident.,"137 categories; e.g., CFS SEC - Security Check, CFS 415 - Disturbance, CFS T - Traffic Stop",String
+Source,Call source,Recorded channel or source through which the incident entered the dispatch system.,911 Call; Alarm; CHP; CHP Transfer; Cellular; Officer Initiated; On View; OnLine; Other; Telephone; Traffic Stop; Voice over Internet Protocol; 37 blanks,String
+Progress,Incident progress,Recorded status of the incident or subject.,Cold Report; In Progress; Just Prior; Not Resisting; Resisting; 38 blanks,String
+Priority,Dispatch priority,Recorded priority label assigned to the incident.,Level; Level 0; Level 1; Level 1F; Level 2; Level 3; Level 4; Level 5; Level 6; Level 9,String
+Dispositions,Dispositions,Recorded disposition or combination of dispositions for the incident.,"364 distinct nonblank entries after trimming whitespace; e.g., MDT Narrative Only, Primary Case (Case or Cold Theft), RIPA; 251 blanks",String
+Block_Address,Block address,Recorded block-level address or intersection associated with the incident.,"Text; e.g., 2100 MARTIN LUTHER KING JR WAY",String
+City,City,City label recorded in the export. Check NonBerkeley_Address for separately recorded locations outside Berkeley.,BERKELEY on all rows,String
+ZIP_Code,ZIP code,Recorded five-digit postal code associated with the location.,"14 observed nonblank codes; e.g., 94704, 94703, 94710, 94702; 1,084 blanks",String
+NonBerkeley_Address,Non-Berkeley address,Separate address field for locations recorded outside Berkeley.,"Text; 2,076 populated rows and 349,108 blanks",String
+ObjectId,Record identifier,Unique row identifier in this download.,"Integers 1 to 351,184",Integer

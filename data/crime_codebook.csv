@@ -1,0 +1,11 @@
+Variable Name,Item Name,Description,Values,Data Type
+Case_Number,Case number,Identifier for the case associated with the record. A case number can appear on multiple rows.,"107,305 distinct case numbers across 146,882 rows; e.g., 2017-00071692",String
+Occurred_Datetime,Occurrence date and time,Recorded date and time when the incident occurred.,YYYY/MM/DD HH:MM:SS+00; observed dates 2016-01-01 to 2026-07-25; 1 blank,Datetime
+Incident_Type,Incident type,Recorded category of the incident.,"40 categories; e.g., Theft Misdemeanor (Under $950), Burglary Auto, Disturbance, Vehicle Stolen",String
+Statute,Statute code,Recorded statute code or section associated with the row.,"1,244 distinct nonblank values after trimming whitespace; e.g., PC 484 (A), PC 459 Auto, PC 459",String
+Statute_Description,Statute description,Text describing the recorded statute or offense.,"1,169 distinct descriptions; e.g., Petty Theft, Burglary of a locked automobile",String
+Statute_Type,Statute type,Recorded legal code or statute grouping.,"14 categories; e.g., Penal Code, Vehicle Code, Health and Safety, Berkeley Municipal Code; includes the literal label None",String
+Block_Address,Block address,Recorded block-level address or intersection associated with the incident.,"Text; 4,155 blanks",String
+City,City,City label recorded in the export.,BERKELEY on all rows,String
+ZIP_Code,ZIP code,Recorded five-digit postal code associated with the location.,"15 observed codes; e.g., 94704, 94710, 94703, 94702",String
+ObjectId,Record identifier,Unique row identifier in this download.,"Integers 1 to 146,882",Integer

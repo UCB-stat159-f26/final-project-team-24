@@ -1,0 +1,20 @@
+Variable Name,Item Name,Description,Values,Data Type
+DateTime,Date and time,Combined timestamp associated with the collision; timezone is not specified in the CSV.,Text in M/D/YYYY h:mm:ss AM/PM format; missing values present,Datetime
+Date,Collision date,Recorded collision date.,YYYY-MM-DD; missing values present,Date
+Time,Collision time,Recorded collision time using a 24-hour clock.,HH:MM:SS; missing values present,Time
+Month,Month,Month of the collision.,1-12; missing values present,Float
+Year,Year,Year of the collision.,"2007, 2010-2026; missing values present",Float
+Day of Week,Day of week,"Numeric weekday code, checked against the Date column.","0 = Monday, 1 = Tuesday, 2 = Wednesday, 3 = Thursday, 4 = Friday, 5 = Saturday, 6 = Sunday; missing values present",String
+Hour,Hour,Hour of the collision using a 24-hour clock.,Observed: 1-23; missing values present,Float
+Accident Location,Collision location,Street or intersection where the collision was recorded.,"Text; e.g., Channing Way & Shattuck Avenue; spelling and formatting vary",String
+PCF Description,Primary collision factor description,"Detailed description of the primary collision factor, often including a Vehicle Code section.",134 distinct descriptions; includes Other and Unknown / Not Stated,String
+PCF Category,Primary collision factor category,Broad category of the primary collision factor.,"Turning, Starting, Signaling; Speed Laws; Right of Way; Alcohol, DUI, Drug Offenses; Other; Pedestrians; Driving, Overtaking, Passing; Stopping, Standing, Park; Signs, Signals, Markings; Special Stops; Bicycle Provisions; Public Offense",String
+Involved Objects,Involved objects,"Text listing the types and quantities of vehicles, people, or objects involved.","206 distinct combinations; e.g., 2 Car, 1 Car, 1 Pedestrian",String
+Party at Fault,Party at fault,Recorded type of party at fault.,"Driver, Bicyclist, Pedestrian, Other, Object",String
+Suspected Serious Injury,Suspected serious injuries,Recorded count of suspected serious injuries.,"0, 1, 2, 3",Integer
+Suspected Minor Injury,Suspected minor injuries,Recorded count of suspected minor injuries.,"0, 1, 2, 3, 4, 6",Integer
+Suspected Possible Injury,Suspected possible injuries,Recorded count of suspected possible injuries.,"0, 1, 2, 3, 4",Integer
+Injury Severity,Injury severity,Overall recorded injury severity classification for the collision.,"No Injury, Unspecified Injury, Possible Injury, Minor Injury, Serious Injury, Fatal",String
+ObjectId,Record identifier,Unique identifier for each row in this download.,"Integers 1 to 16,420",Integer
+x,X coordinate,Horizontal spatial coordinate; coordinate system is not specified in the CSV.,Numeric; one blank,Float
+y,Y coordinate,Vertical spatial coordinate; coordinate system is not specified in the CSV.,Numeric; one blank,Float

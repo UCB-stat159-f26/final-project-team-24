@@ -1,0 +1,59 @@
+Variable Name,Item Name,Description,Values,Item Type
+LEA_Record_ID,Stop record ID,Identifier for the stop record.,Text; some IDs appear on multiple rows,String
+PersonNum,Person sequence number,Number assigned to each person in a stop record.,1-9,Integer
+StopDate,Stop date,Date of the stop.,2024-01-01 to 2026-05-26,Date
+StopTime,Stop time,Time of the stop.,24-hour HH format,Time
+StopDuration,Stop duration,Length of the stop.,1-1139; unit not specified,Integer
+CallForService,Call for service,Indicates whether the stop was related to a service call.,Y = Yes; N = No,String
+WelfareWellnessCheck,Welfare / wellness check,Indicates whether the stop was a welfare or wellness check.,Y = Yes; N = No,String
+InfoBasedStop,Information-based stop,Indicates whether the stop was based on information.,Y = Yes; N = No,String
+TypeOfStopDesc,Type of stop,Type of stop recorded.,Vehicle; pedestrian; bicycle,String
+LocationType,Location type,Format used to describe the stop location.,Coordinates; block number; intersection; highway and exit; other,String
+Latitude,Stop latitude,Latitude of the stop location.,37.351-38.006,Float
+Longitude,Stop longitude,Longitude of the stop location.,-122.407 to -121.855,Float
+BlockNumber,Street block number,Block number for the stop location.,800-28000,Integer
+StreetName,Street name,Street where the stop occurred.,Text; 45 observed names,String
+CrossStreet1,First cross street,First cross street for an intersection location.,Text; may be blank,String
+CrossStreet2,Second cross street,Second cross street for an intersection location.,Text; may be blank,String
+Highway,Highway,Highway where the stop occurred.,"Text; e.g., 880 or I880",String
+ClosestExit,Closest highway exit,Closest highway exit.,"Text; e.g., A St",String
+OtherLocationDesc,Other location description,Additional details about the location.,Text; may be blank,String
+City,Stop city,City where the stop occurred.,18 observed cities,String
+IsK12School,K–12 school location,Indicates a K–12 school location.,Y = Yes; otherwise blank,String
+SchoolName,School name,Name of the school.,Berkeley High; otherwise blank,String
+StopForAStudent,Stop for a student,Indicates whether the stop was for a student.,Y = Yes; otherwise blank,String
+RacePerceivedPriorToStop,Race perceived before stop,Indicates whether race was perceived before the stop.,Y = Yes; N = No,String
+PerceivedEthnicity,Perceived race / ethnicity,Race or ethnicity perceived by the officer.,White; Black/African American; Hispanic/Latine(x); Asian; Middle Eastern or South Asian; Multiracial; Pacific Islander; Native American,String
+PerceivedGender,Perceived gender,Gender perceived by the officer.,Cisgender man/boy; cisgender woman/girl; transgender woman/girl; transgender man/boy,String
+PerceivedNonbinaryPerson,Perceived nonbinary person,Recorded code for perceived nonbinary person.,5.0; meaning not specified,Float
+PerceivedSexualOrientation,Perceived sexual orientation,Sexual orientation perceived by the officer.,Straight/Heterosexual; LGB+,String
+PerceivedAge,Perceived / recorded age,Age recorded for the person.,2-100,Integer
+PerceivedLimitedEnglish,Limited English proficiency perceived,Indicates perceived limited English proficiency.,Y = Yes; N = No,String
+PerceivedDisability,Perceived disability,Disability perceived by the officer.,Mental health; other; speech or language; multiple disabilities; hearing; intellectual or developmental; vision,String
+PerceivedPersonUnhoused,Person perceived to be unhoused,Indicates whether the person was perceived to be unhoused.,Y = Yes; N = No,String
+PassengerInAVehicle,Passenger in a vehicle,Indicates whether the person was a passenger.,Y = Yes; N = No,String
+PersonInsideAResidence,Person inside a residence,Indicates whether the person was inside a residence.,Y = Yes; N = No,String
+CityOfResidence,City of residence,City where the person lives.,274 observed values; includes Unknown and Out Of State City,String
+TrafficViolationType,Traffic violation type,Category of traffic violation.,Moving; equipment; non-moving / registration,String
+TrafficViolation,Traffic violation,Traffic violation recorded for the stop.,No values in this extract,Blank
+BasisOfSuspicion,Basis of suspicion,Reason for the officer's suspicion.,51 observed values; may list multiple reasons,String
+SuspectedViolation,Suspected violation,Suspected violation recorded for the stop.,No values in this extract,Blank
+ProbableCause,Probable cause basis,Recorded basis for probable cause.,23 observed values; may list multiple reasons,String
+ProbableCauseViolation,Probable cause violation,Violation associated with probable cause.,No values in this extract,Blank
+NonForceActionsTaken,Non-force actions taken,Actions taken during the stop that did not involve force.,312 observed combinations; may list multiple actions,String
+ConsentToSearchPerson,Consent to search person,Indicates whether consent was given to search the person.,Y = Yes; N = No,String
+ConsentToSearchProperty,Consent to search property,Indicates whether consent was given to search property.,Y = Yes; N = No,String
+BasisForSearch,Basis for search,Reason recorded for a search.,100 observed combinations; may list multiple reasons,String
+ConsentForSearchKey,Consent for search code,Code related to search consent.,"1, 2, 3; meanings not specified",Integer
+BasisForPropertySeizure,Basis for property seizure,Reason recorded for seizing property.,11 observed combinations; may list multiple reasons,String
+PropertySeized,Property seized,Property recorded as seized.,55 observed combinations,String
+WeaponsFound,Weapons found,Indicates whether a weapon was found.,Yes; No,String
+ForceActionsTaken,Force actions taken,Force actions recorded during the stop.,28 observed combinations; may list multiple actions,String
+ContrabandOrEvidence,Contraband or evidence,Contraband or evidence recorded during the stop.,70 observed combinations; may list multiple items,String
+ResultOfStop,Result of stop,Outcome of the stop.,"39 observed outcomes; e.g., warning, citation, arrest, no action",String
+VerbalWarningOffense,Verbal warning offense,Offense associated with a verbal warning.,480 observed values; offense codes/text,String
+WrittenWarningOffense,Written warning offense,Offense associated with a written warning.,45 observed values; offense codes/text,String
+CitationForInfractionOffense,Infraction citation offense,Offense associated with an infraction citation.,484 observed values; offense codes/text,String
+InfieldCiteRelOffense,In-field cite and release offense,Offense associated with an in-field cite and release.,89 observed values; offense codes/text,String
+CustodialArrestNoWarrantOffense,Custodial arrest without warrant offense,Offense associated with an arrest without a warrant.,574 observed values; offense codes/text,String
+Unnamed: 57,Unlabeled extra column,Extra column with no recorded values.,Blank,Blank

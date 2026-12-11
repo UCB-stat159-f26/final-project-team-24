@@ -48,5 +48,6 @@ Open `main.ipynb` for the project report. The `analysis/` directory contains the
 - **Road-user collision severity.** The [severity figure](outputs/images/roaduser_severity.png) compares the serious-or-fatal share across the three road-user groups. The accompanying tables summarize [severity among crashes involving a car](outputs/tables/car_involved_severity.csv), [factors recorded in serious or fatal crashes](outputs/tables/car_involved_severe_factors.csv), and [recorded factors by severity](outputs/tables/car_involved_factors_by_severity.csv).
 
 ## Notes
+The `data/` directory contains the datasets used by the analysis notebooks. Reusable Python functions are in `functions/`, and their tests are in `tests/`. Generated figures and tables are saved in `outputs/images/` and `outputs/tables/`.
 
 ## License

@@ -4,7 +4,7 @@
 
 ### Contribution
 
-I used R to compare how often the five most common call types were recorded as `911 Call` or `Telephone`. I created the chart and wrote and tested a function to calculate the percentages for each call type.
+I used Python to compare how often the five most common call types were recorded as `911 Call` or `Telephone`. I created the chart and wrote and tested a function to calculate the percentages for each call type.
 
 ### Reflection
 

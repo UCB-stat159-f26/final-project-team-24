@@ -9,4 +9,4 @@
 
 ## Reflections
 
-- **Jingwei Chen** — I learned to check what a label means before interpreting it. I kept the label `Telephone` in the report because I could not confirm which number those callers dialed.
+- **Jingwei Chen** — I learned to check what a label means before interpreting it. I kept the label `Telephone` in the report because I could not confirm which number those callers dialed. When I reviewed my first test, I noticed that both call types had four records, so the test could pass even if the function reused the same denominator for both rows. I added a second test with row totals of three and ten to check that each percentage uses the total for its own call type.

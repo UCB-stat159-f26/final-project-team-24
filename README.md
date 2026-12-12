@@ -13,7 +13,7 @@ This project uses data from the **Berkeley Police Transparency Hub** to examine 
 
 ### Environment Setup
 
-From the repository root, create or update the `proj3` Conda environment using the dependencies in `environment.yml`:
+From the repository root, create or update the `proj3-environment` Conda environment using the dependencies in `environment.yml`:
 
 ```bash
 make env
@@ -24,7 +24,7 @@ make env
 Activate the environment and launch JupyterLab from the repository root:
 
 ```bash
-conda activate proj3
+conda activate proj3-environment
 jupyter lab
 ```
 

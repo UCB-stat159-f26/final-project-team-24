@@ -1,0 +1,12 @@
+stat,value
+r_month_calls_crime,0.5131646205238999
+r_month_stops_calls,0.1480202885594388
+r_month_stops_crime,0.1909506113901056
+r_weekday_stops_calls,0.8347858073320638
+r_hour_stops_calls,0.9113539215834771
+p_arrest,1.0456213193366604e-06
+p_call,0.0074601921630066265
+n_midnight,1318.0
+n_noon,871.0
+peak_ratio,10.362411218357312
+peak_hour,23.0

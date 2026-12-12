@@ -1,6 +1,5 @@
-# [Title]
+# Public Safety in Berkeley
 
-[short summary]
 This project uses data from the **Berkeley Police Transparency Hub** to examine patterns in reported incidents, police activity, and traffic injury outcomes. The main report (`main.ipynb`) brings together four analyses that explore how these patterns vary by incident type, time, location, and who was involved.
 
 [Binder setup]

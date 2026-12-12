@@ -67,6 +67,7 @@ The full project report and individual analyses are available on our [project we
 ## Repository Structure
 ```text
 final-project-team-24/
+├── .github/workflows/    # GitHub Pages deploy workflow
 ├── analysis/             # Individual analysis notebooks
 ├── data/                 # Datasets and codebooks
 ├── functions/            # Reusable Python functions

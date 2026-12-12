@@ -4,7 +4,7 @@ I used ChatGPT to help me fix the figure's save path. I ran the notebook and tes
 Matthew Chang:
 I used Claude Opus 5.5 for the following:
 - Help with syntax on chi-squared test
-- Check my work for small things like function names, comment placement, axes labels
+- Check my work for small things overall like function names, comment placement, axes labels
 - Used to iterate and come up with some tests that cover all parts of the functions I created
 - Helping take my original text and make it dynamic (like the correlation values) in the main.ipynb and police_activity_trends.ipynb
 

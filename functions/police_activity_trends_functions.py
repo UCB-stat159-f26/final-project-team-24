@@ -18,7 +18,7 @@ def percent_by(data, period):
     if period == "hour":
         groups = data["DateTime"].dt.hour
     elif period == "weekday":
-        groups = data["DateTime"].dt.dayofweek
+        groups = data["DateTime"].dt.day_of_week
     elif period == "month":
         groups = data["DateTime"].dt.to_period("M")
     else:

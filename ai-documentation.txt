@@ -14,3 +14,9 @@ I used ChatGPT for the following:
 - Check my figures and tables for small things like labels, titles, and formatting
 - Check that the repository structure and documentation met the project requirements
 - Help with setting up and troubleshooting Binder
+
+Kristen Li:
+I used ChatGPT (GPT-6.2 Sol) for the following:
+- Help with troubleshooting Git, Conda, and Makefile issues and to set up the MyST website
+- Assist with debugging Python code and tests for the road user collision analysis
+- Help hide code cells in the published main report while keeping their outputs visible

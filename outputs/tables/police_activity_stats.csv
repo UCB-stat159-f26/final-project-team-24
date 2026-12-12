@@ -10,3 +10,5 @@ n_midnight,1318.0
 n_noon,871.0
 peak_ratio,10.362411218357312
 peak_hour,23.0
+p_arrest_stop,5.937185956602971e-07
+p_call_stop,0.004928432429141724

@@ -1,5 +1,6 @@
 Jingwei Chen:
-I used ChatGPT to help me fix the figure's save path. I ran the notebook and test in DataHub and checked that the percentages in my findings matched the results.
+I used ChatGPT to:
+- Help me fix the figure's save path. I ran the notebook and test in DataHub and checked that the percentages in my findings matched the results.
 
 Matthew Chang:
 I used Claude Opus 5.5 for the following:

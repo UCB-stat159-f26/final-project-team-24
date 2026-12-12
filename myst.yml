@@ -13,7 +13,9 @@ project:
   github: https://github.com/UCB-stat159-f26/final-project-team-24
   # To autogenerate a Table of Contents, run "myst init --write-toc"
   toc:
+    - file: README.md
     - file: main.ipynb
+      title: Main Report
     - title: Analysis Notebooks
       children:
         - file: analysis/call_source_by_type.ipynb
@@ -21,7 +23,6 @@ project:
         - file: analysis/roaduser_analysis.ipynb
         - file: analysis/use_of_force_analysis.ipynb
     - file: contributions.md
-    - file: README.md
     
 site:
   template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%401.4.1/book-theme.zip

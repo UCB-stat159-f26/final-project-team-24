@@ -1,4 +1,4 @@
-# Contributions and Reflections
+# Contributions
 
 ## Author Contributions
 

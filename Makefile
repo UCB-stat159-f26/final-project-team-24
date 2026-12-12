@@ -9,7 +9,8 @@ POLICE_OUTPUTS = outputs/images/monthly_police_activity.png \
                  outputs/images/weekday_police_activity.png \
                  outputs/images/hourly_police_activity.png \
                  outputs/images/stops_per_100_calls.png \
-                 outputs/tables/late_night_stop_outcomes.csv
+                 outputs/tables/late_night_stop_outcomes.csv \
+                 outputs/tables/police_activity_stats.csv
 
 FORCE_OUTPUTS = outputs/images/use_of_force_types.png \
                 outputs/images/force_levels_by_age.png \

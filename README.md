@@ -104,7 +104,7 @@ The [data directory](data/) contains the dataset snapshots used in this project 
 | Notebook | Description |
 | --- | --- |
 | [`analysis/roaduser_analysis.ipynb`](analysis/roaduser_analysis.ipynb) | Compares injury severity in reported 2024 Berkeley crashes by road-user involvement and examines recorded collision factors among crashes involving a car. |
-| [`analysis/police_activity_trends.ipynb`](analysis/police_activity_trends.ipynb)  | Looks at the monthly, weekday, and hourly timing of police stops, calls for service, and reported crimes from Jan 2024 to Apr 2026, and tests if late night stops differ in how often the come from a call or end in an arrest. |
+| [`analysis/police_activity_trends.ipynb`](analysis/police_activity_trends.ipynb)  | Looks at the monthly, weekday, and hourly timing of police stops, calls for service, and reported crimes from Jan 2024 to Apr 2026, and tests if late night stops differ in how often they come from a call or end in an arrest. |
 | [`analysis/use_of_force_analysis.ipynb`](analysis/use_of_force_analysis.ipynb) | Examines the most common force types and levels and compares use-of-force patterns across subject age, race, year, and location. |
 | [`analysis/call_source_by_type.ipynb`](analysis/call_source_by_type.ipynb) | Identifies the five most common call types among records labeled `911 Call` or `Telephone` and calculates each source's share within each call type. |
 

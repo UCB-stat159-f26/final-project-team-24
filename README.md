@@ -13,6 +13,13 @@ Click the Binder badge to launch an interactive version of the project and repro
 - Conda
 - GNU Make (version 4.3 or later)
 
+### Clone the Repository
+
+```bash
+git clone https://github.com/UCB-stat159-f26/final-project-team-24.git
+cd final-project-team-24
+```
+
 ### Environment Setup
 
 From the repository root, create or update the `proj3-environment` Conda environment using the dependencies in `environment.yml`:
@@ -55,10 +62,27 @@ python -m pytest tests/
 ```
 
 ### MyST Website
+The full project report and individual analyses are available on our [project website](https://ucb-stat159-f26.github.io/final-project-team-24/), hosted through GitHub Pages and generated using MyST.
 
 ## Repository Structure
-```bash
-
+```text
+final-project-team-24/
+├── analysis/             # Individual analysis notebooks
+├── data/                 # Datasets and codebooks
+├── functions/            # Reusable Python functions
+├── tests/                # Function tests
+├── outputs/
+│   ├── images/           # Generated figures
+│   └── tables/           # Generated summary tables
+├── main.ipynb            # Main project report
+├── contributions.md      # Author contributions and reflections
+├── environment.yml       # Conda environment configuration
+├── Makefile              # Analysis automation
+├── myst.yml              # Website configuration
+├── ai-documentation.txt  # AI usage documentation
+├── .gitignore
+├── README.md
+└── LICENSE
 ```
 
 ## Data Sources

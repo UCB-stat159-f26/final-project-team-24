@@ -11,6 +11,14 @@ POLICE_OUTPUTS = outputs/images/monthly_police_activity.png \
                  outputs/images/stops_per_100_calls.png \
                  outputs/tables/late_night_stop_outcomes.csv
 
+FORCE_OUTPUTS = outputs/images/use_of_force_types.png \
+                outputs/images/force_levels_by_age.png \
+                outputs/images/force_types_by_year.png \
+                outputs/tables/force_levels_by_age.csv \
+                outputs/tables/force_by_race.csv \
+                outputs/tables/force_types_by_year.csv \
+                outputs/tables/force_types_by_block.csv
+
 # Generate the analysis outputs, then execute the main report
 all: report
 
@@ -28,10 +36,15 @@ $(POLICE_OUTPUTS) &: data/calls_for_service.csv data/stop_data.csv data/crime_da
 	mkdir -p outputs/images outputs/tables
 	conda run --no-capture-output -n proj3-environment jupyter nbconvert --to notebook --execute --inplace analysis/police_activity_trends.ipynb
 
+# Generate use of force figures and tables
+$(FORCE_OUTPUTS) &: data/use_of_force.csv analysis/use_of_force_analysis.ipynb functions/use_of_force_functions.py
+	mkdir -p outputs/images outputs/tables
+	conda run --no-capture-output -n proj3-environment jupyter nbconvert --to notebook --execute --inplace analysis/use_of_force_analysis.ipynb
+
 # Execute the main report after the analysis outputs are ready
-report: main.ipynb $(ROADUSER_OUTPUTS) $(POLICE_OUTPUTS)
+report: main.ipynb $(ROADUSER_OUTPUTS) $(POLICE_OUTPUTS) $(FORCE_OUTPUTS)
 	conda run --no-capture-output -n proj3-environment jupyter nbconvert --to notebook --execute --inplace main.ipynb
 
 # Remove generated outputs
 clean:
-	rm -f $(ROADUSER_OUTPUTS) $(POLICE_OUTPUTS)
+	rm -f $(ROADUSER_OUTPUTS) $(POLICE_OUTPUTS) $(FORCE_OUTPUTS)

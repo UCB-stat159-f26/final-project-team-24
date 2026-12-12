@@ -42,10 +42,16 @@ $(FORCE_OUTPUTS) &: data/use_of_force.csv analysis/use_of_force_analysis.ipynb f
 	mkdir -p outputs/images outputs/tables
 	conda run --no-capture-output -n proj3-environment jupyter nbconvert --to notebook --execute --inplace analysis/use_of_force_analysis.ipynb
 
+# Generate the call source figure
+CALL_SOURCE_FIGURE := outputs/images/call_source_by_type.png
+$(CALL_SOURCE_FIGURE): data/calls_for_service.csv analysis/call_source_by_type.ipynb functions/call_source_functions.py
+	mkdir -p outputs/images
+	conda run --no-capture-output -n proj3-environment jupyter nbconvert --to notebook --execute --inplace analysis/call_source_by_type.ipynb
+
 # Execute the main report after the analysis outputs are ready
-report: main.ipynb $(ROADUSER_OUTPUTS) $(POLICE_OUTPUTS) $(FORCE_OUTPUTS)
+report: main.ipynb $(ROADUSER_OUTPUTS) $(POLICE_OUTPUTS) $(FORCE_OUTPUTS) $(CALL_SOURCE_FIGURE)
 	conda run --no-capture-output -n proj3-environment jupyter nbconvert --to notebook --execute --inplace main.ipynb
 
 # Remove generated outputs
 clean:
-	rm -f $(ROADUSER_OUTPUTS) $(POLICE_OUTPUTS) $(FORCE_OUTPUTS)
+	rm -f $(ROADUSER_OUTPUTS) $(POLICE_OUTPUTS) $(FORCE_OUTPUTS) $(CALL_SOURCE_FIGURE)
